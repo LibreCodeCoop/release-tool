@@ -2,13 +2,19 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 version: 2
+
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: daily
+
 updates:
   - package-ecosystem: composer
     directories:
       - /
       - /vendor-bin/*
-    schedule:
-      interval: daily
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     cooldown:
       default-days: 7
 
@@ -16,14 +22,7 @@ updates:
     directories:
       - /
       - /actions/*
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     cooldown:
       default-days: 7
-    groups:
-      github-actions:
-        patterns:
-          - "*"
-        update-types:
-          - minor
-          - patch
