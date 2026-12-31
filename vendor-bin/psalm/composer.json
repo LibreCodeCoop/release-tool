@@ -7,7 +7,7 @@
     "php": "^8.5"
   },
   "require-dev": {
-    "vimeo/psalm": "^7.50"
+    "vimeo/psalm": "^6.0"
   },
   "config": {
     "sort-packages": true

@@ -15,6 +15,10 @@ updates:
       - /vendor-bin/*
     patterns: ["*"]
     multi-ecosystem-group: all-dependencies
+    ignore:
+      # Psalm 7 reports 67 new findings that need their own review.
+      - dependency-name: "vimeo/psalm"
+        versions: [">=7"]
     cooldown:
       default-days: 7
 
